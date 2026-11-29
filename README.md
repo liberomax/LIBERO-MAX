@@ -23,18 +23,22 @@ LIBERO-MAX measures whether robot policies remain effective when the world chang
 
 ## News
 
-- **2026-11-28:** Added [StableVLA](https://dagroup-pku.github.io/StableVLA/) (ICML 2026) as the fifteenth evaluated policy,
-  using the full 8,000-pair results shared in [#1](https://github.com/liberomax/LIBERO-MAX/issues/1). All result figures are updated.
-- **2026-09-29:** LIBERO-MAX was accepted as an **oral** at the
-  [NeurIPS 2026 Workshop on Robot Learning with World Models](https://robowm-ws.github.io/) (Sydney, December 11).
+<table>
+<tr><td>
+
+- **2026-11-28:** Added [StableVLA](https://dagroup-pku.github.io/StableVLA/) (ICML 2026) as the fifteenth policy, using the results shared in [#1](https://github.com/liberomax/LIBERO-MAX/issues/1).
+- **2026-09-29:** LIBERO-MAX is accepted as an **oral** at the [NeurIPS 2026 Workshop on Robot Learning with World Models](https://robowm-ws.github.io/).
 - **2026-09-29:** Released the paper on [arXiv](https://arxiv.org/abs/2609.36518).
-- **2026-09-03:** Expanded the full 8,000-pair evaluation to **fourteen** VLA, VLA+WAM, and WAM policies.
-- **2026-08-31:** Released **LIBERO-MAX Lite**, a fixed 800-pair subset that uses 10% of the Max rollout budget,
-  with Max–Lite validation for twelve policies.
-- **2026-08-30:** Expanded the full 8,000-pair evaluation to **thirteen** policies.
-- **2026-08-20:** Expanded the full 8,000-pair evaluation to **ten** policies and released a model-agnostic dynamic GPU scheduler.
-- **2026-08-15:** Released the **LIBERO-MAX benchmark** and code, with full 8,000-pair results for **π0.5**,
-  **OpenVLA-OFT**, **VLA-JEPA**, **Cosmos-Policy**, and **Fast-WAM**.
+
+<details>
+<summary>More news</summary>
+
+- **2026-09-03:** Released LIBERO-MAX and LIBERO-MAX Lite, with full results for fourteen policies.
+
+</details>
+
+</td></tr>
+</table>
 
 ## LIBERO-MAX and LIBERO-MAX Lite
 
