@@ -7,7 +7,7 @@
 [![Project](https://img.shields.io/badge/Project-website-a7444e?style=flat-square)](https://liberomax.github.io/)
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2609.36518-a7444e?style=flat-square)](https://arxiv.org/abs/2609.36518)
 [![LIBERO-MAX](https://img.shields.io/badge/LIBERO--MAX-8%2C000-a7444e?style=flat-square)](benchmark/max8000)
-[![Evaluated](https://img.shields.io/badge/Evaluated-14%20policies-62676e?style=flat-square)](#results)
+[![Evaluated](https://img.shields.io/badge/Evaluated-15%20policies-62676e?style=flat-square)](#results)
 
 ## Authors
 
@@ -17,9 +17,24 @@ Ismini Lourentzou, Weirui Ye, Bo Liu, [Peter Stone](https://www.cs.utexas.edu/~p
 
 </div>
 
-![LIBERO-MAX benchmark overview](assets/figures/benchmark_overview.png?v=20260924)
+![LIBERO-MAX benchmark overview](assets/figures/benchmark_overview.png?v=20261129)
 
 LIBERO-MAX measures whether robot policies remain effective when the world changes **after execution has begun**. Each case pairs a **Base** rollout, which retains the source configuration, with a **Dynamic** rollout that replays the same executed prefix and then receives one controlled event. The task, initial state, instruction, and policy seed are shared. This matched comparison measures the effect of adding a change to an ongoing task.
+
+## News
+
+- **2026-11-28:** Added [StableVLA](https://dagroup-pku.github.io/StableVLA/) (ICML 2026) as the fifteenth evaluated policy,
+  using the full 8,000-pair results shared in [#1](https://github.com/liberomax/LIBERO-MAX/issues/1). All result figures are updated.
+- **2026-09-29:** LIBERO-MAX was accepted as an **oral** at the
+  [NeurIPS 2026 Workshop on Robot Learning with World Models](https://robowm-ws.github.io/) (Sydney, December 11).
+- **2026-09-29:** Released the paper on [arXiv](https://arxiv.org/abs/2609.36518).
+- **2026-09-03:** Expanded the full 8,000-pair evaluation to **fourteen** VLA, VLA+WAM, and WAM policies.
+- **2026-08-31:** Released **LIBERO-MAX Lite**, a fixed 800-pair subset that uses 10% of the Max rollout budget,
+  with Max–Lite validation for twelve policies.
+- **2026-08-30:** Expanded the full 8,000-pair evaluation to **thirteen** policies.
+- **2026-08-20:** Expanded the full 8,000-pair evaluation to **ten** policies and released a model-agnostic dynamic GPU scheduler.
+- **2026-08-15:** Released the **LIBERO-MAX benchmark** and code, with full 8,000-pair results for **π0.5**,
+  **OpenVLA-OFT**, **VLA-JEPA**, **Cosmos-Policy**, and **Fast-WAM**.
 
 ## LIBERO-MAX and LIBERO-MAX Lite
 
@@ -42,7 +57,7 @@ The eight online changes cover four event families:
 
 ### Lineage and acknowledgements
 
-![Construction of LIBERO-MAX from LIBERO, LIBERO-Plus, and LIBERO-PRO](assets/figures/benchmark_construction.png?v=20260924)
+![Construction of LIBERO-MAX from LIBERO, LIBERO-Plus, and LIBERO-PRO](assets/figures/benchmark_construction.png?v=20261129)
 
 Built on [LIBERO](https://arxiv.org/abs/2306.03310), with 5,600 source cases from
 [LIBERO-Plus](https://arxiv.org/abs/2510.13626) and 2,400 from
@@ -62,25 +77,25 @@ See [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) for the complete attribution and 
 
 ### Every policy loses success after an online change
 
-All fourteen policies are evaluated on the same **8,000 Base/Dynamic pairs**.
+All fifteen policies are evaluated on the same **8,000 Base/Dynamic pairs**.
 Success falls by **11.0–25.7 percentage points** after an event, with every
 paired 95% bootstrap interval below zero.
 
-![Base and Dynamic success for all fourteen policies on the full LIBERO-MAX benchmark](assets/figures/performance_gap.png?v=20260924)
+![Base and Dynamic success for all fifteen policies on the full LIBERO-MAX benchmark](assets/figures/performance_gap.png?v=20261129)
 
 Among tasks solved in Base, **20.8%–56.1% become failures** in Dynamic. Paired
 outcomes distinguish these regressions from tasks that fail in both conditions
 or become successful after the change.
 
-![Paired task outcomes and conditional regression across fourteen policies](assets/figures/paired_outcomes.png?v=20260924)
+![Paired task outcomes and conditional regression across fifteen policies](assets/figures/paired_outcomes.png?v=20261129)
 
 ### Geometry and observation changes reveal shared vulnerabilities
 
-Target relocation causes the largest loss for eleven policies. Camera shifts
+Target relocation causes the largest loss for twelve policies. Camera shifts
 and sensor noise expose additional policy-specific weaknesses, while
 illumination and visual-theme changes are generally milder.
 
-![Dynamic success loss from Base by event type](assets/figures/change_type_breakdown.png?v=20260924)
+![Dynamic success loss from Base by event type](assets/figures/change_type_breakdown.png?v=20261129)
 
 ### Camera controls separate viewpoint difficulty and execution history
 
@@ -121,9 +136,9 @@ without an event flag or clean reference image.
 #### Lite tracks the full benchmark
 
 Lite estimates the reported success rates and gaps within 2.4 points of Max
-and preserves 88 of 91 pairwise Dynamic orderings.
+and preserves 101 of 105 pairwise Dynamic orderings.
 
-![LIBERO-MAX and LIBERO-MAX Lite validation](assets/figures/max_lite_validation.png?v=20260924)
+![LIBERO-MAX and LIBERO-MAX Lite validation](assets/figures/max_lite_validation.png?v=20261129)
 
 #### Milder camera shifts
 
@@ -139,18 +154,18 @@ Trigger and post-event query coverage distinguish reaching the event from
 receiving feedback after it. All assigned cases remain in the success-rate
 denominator.
 
-![Event-trigger and post-event response diagnostics](assets/figures/mechanism_diagnostics.png?v=20260924)
+![Event-trigger and post-event response diagnostics](assets/figures/mechanism_diagnostics.png?v=20261129)
 
 #### Source-category breakdowns
 
 The source analyses show how paired losses vary across the Plus and PRO
 categories used to construct LIBERO-MAX.
 
-![Summary of paired losses across source categories](assets/figures/source_category_summary.png?v=20260924)
+![Summary of paired losses across source categories](assets/figures/source_category_summary.png?v=20261129)
 
-![Paired success changes across LIBERO-Plus source categories](assets/figures/source_categories_plus.png?v=20260924)
+![Paired success changes across LIBERO-Plus source categories](assets/figures/source_categories_plus.png?v=20261129)
 
-![Paired success changes across LIBERO-PRO source categories](assets/figures/source_categories_pro.png?v=20260924)
+![Paired success changes across LIBERO-PRO source categories](assets/figures/source_categories_pro.png?v=20261129)
 
 </details>
 
