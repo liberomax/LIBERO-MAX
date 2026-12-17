@@ -4,6 +4,7 @@
 
 ### Do Robot Policies Adapt When the World Changes?
 
+[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-a7444e?style=flat-square)](https://iclr.cc/)
 [![Project](https://img.shields.io/badge/Project-website-a7444e?style=flat-square)](https://liberomax.github.io/)
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2609.36518-a7444e?style=flat-square)](https://arxiv.org/abs/2609.36518)
 [![LIBERO-MAX](https://img.shields.io/badge/LIBERO--MAX-8%2C000-a7444e?style=flat-square)](benchmark/max8000)
@@ -26,6 +27,7 @@ LIBERO-MAX measures whether robot policies remain effective when the world chang
 <table>
 <tr><td>
 
+- **2026-12-17:** LIBERO-MAX is accepted to **ICLR 2027**.
 - **2026-11-28:** Added [StableVLA](https://dagroup-pku.github.io/StableVLA/) (ICML 2026) as the fifteenth policy, using the results shared in [#1](https://github.com/liberomax/LIBERO-MAX/issues/1).
 - **2026-09-29:** LIBERO-MAX is accepted as an **oral** at the [NeurIPS 2026 Workshop on Robot Learning with World Models](https://robowm-ws.github.io/).
 - **2026-09-29:** Released the paper on [arXiv](https://arxiv.org/abs/2609.36518).
@@ -224,7 +226,7 @@ If you use LIBERO-MAX, please cite our paper:
 [arXiv](https://arxiv.org/abs/2609.36518) · [PDF](https://arxiv.org/pdf/2609.36518) · [BibTeX](CITATION.bib)
 
 ```bibtex
-@misc{zhang2026liberomaxrobotpoliciesadapt,
+@inproceedings{zhang2026liberomaxrobotpoliciesadapt,
   title = {LIBERO-MAX: Do Robot Policies Adapt When the World Changes?},
   author = {
     Yunbei Zhang and
@@ -245,7 +247,8 @@ If you use LIBERO-MAX, please cite our paper:
     Peter Stone and
     Marco Pavone
   },
-  year = {2026},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year = {2027},
   eprint = {2609.36518},
   archivePrefix = {arXiv},
   primaryClass = {cs.RO},
