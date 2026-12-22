@@ -8,7 +8,7 @@
 [![Project](https://img.shields.io/badge/Project-website-a7444e?style=flat-square)](https://liberomax.github.io/)
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2609.36518-a7444e?style=flat-square)](https://arxiv.org/abs/2609.36518)
 [![LIBERO-MAX](https://img.shields.io/badge/LIBERO--MAX-8%2C000-a7444e?style=flat-square)](benchmark/max8000)
-[![Evaluated](https://img.shields.io/badge/Evaluated-15%20policies-62676e?style=flat-square)](#results)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-16%20policies%20%2B%202%20LLM%20agents-62676e?style=flat-square)](#leaderboard)
 
 ## Authors
 
@@ -27,20 +27,88 @@ LIBERO-MAX measures whether robot policies remain effective when the world chang
 <table>
 <tr><td>
 
+- **2026-12-22:** Evaluated two frontier LLM agents, Claude Opus 5.5 in Claude Code and GPT-6 Astra in Codex. They now lead the [leaderboard](#leaderboard), but the gap remains.
 - **2026-12-17:** LIBERO-MAX is accepted to **ICLR 2027**.
 - **2026-11-28:** Added [StableVLA](https://dagroup-pku.github.io/StableVLA/) (ICML 2026) as the fifteenth policy, using the results shared in [#1](https://github.com/liberomax/LIBERO-MAX/issues/1).
-- **2026-09-29:** LIBERO-MAX is accepted as an **oral** at the [NeurIPS 2026 Workshop on Robot Learning with World Models](https://robowm-ws.github.io/).
-- **2026-09-29:** Released the paper on [arXiv](https://arxiv.org/abs/2609.36518).
 
 <details>
-<summary>More news</summary>
+<summary>Earlier news</summary>
 
+- **2026-09-29:** LIBERO-MAX is accepted as an **oral** at the [NeurIPS 2026 Workshop on Robot Learning with World Models](https://robowm-ws.github.io/).
+- **2026-09-29:** Released the paper on [arXiv](https://arxiv.org/abs/2609.36518).
 - **2026-09-03:** Released LIBERO-MAX and LIBERO-MAX Lite, with full results for fourteen policies.
 
 </details>
 
 </td></tr>
 </table>
+
+<!-- LEADERBOARD:START generated from the project page data (assets/js/results-data.js); do not edit by hand -->
+## Leaderboard
+
+Ranked by Dynamic success; Δ is Dynamic minus Base, in percentage points. 🦾 VLA · 🌍 world action model (WAM) ·
+🧠 zero-shot LLM agent (the simulator waits while it reasons, so it pays no latency cost;
+[details](#llm-agents-top-the-leaderboard-but-the-gap-remains)). Names link to each policy's code. The
+[project page](https://liberomax.github.io/#leaderboard) has the interactive board; to add a policy, open an
+[issue](https://github.com/liberomax/LIBERO-MAX/issues) with its per-case results on the fixed pairs.
+
+**LIBERO-MAX** · all 8,000 Base/Dynamic pairs · 16 policies and 2 LLM agents
+
+| # | Policy | Released | Dynamic | Base | Δ |
+|---:|---|---|---:|---:|---:|
+| 1 | 🧠 **Claude Opus 5.5** (xhigh, [Claude Code](https://github.com/anthropics/claude-code)) | Sep 2026 | **80.7** | 84.7 | −4.1 |
+| 2 | 🧠 **GPT-6 Astra** (xhigh, [Codex](https://github.com/openai/codex)) | Sep 2026 | **71.3** | 74.3 | −3.0 |
+| 3 | 🦾 [MolmoAct2](https://github.com/allenai/molmoact2) | May 2026 | **66.9** | 80.3 | −13.4 |
+| 4 | 🦾 [π<sub>0.5</sub>](https://github.com/Physical-Intelligence/openpi) | Apr 2025 | **65.7** | 79.7 | −13.9 |
+| 5 | 🦾 [DM0.5](https://github.com/dexmal/opendm) | Jul 2026 | **62.1** | 79.8 | −17.7 |
+| 6 | 🌍 [Cosmos-Policy](https://github.com/NVlabs/cosmos-policy) | Jan 2026 | **59.3** | 77.4 | −18.2 |
+| 7 | 🌍 [HiMem-WAM](https://github.com/Agentic-Intelligence-Lab/HiMem-WAM) | Jun 2026 | **57.7** | 73.0 | −15.3 |
+| 8 | 🦾🌍 [VLA-JEPA](https://github.com/ginwind/VLA-JEPA) | Feb 2026 | **54.3** | 73.5 | −19.2 |
+| 9 | 🦾 [Ora (LIBERO fine-tune)](https://github.com/yunbeiz/OraSim) · [Amazon FAR Ora](https://github.com/amazon-far/Ora) | Dec 2026 | **52.9** | 69.0 | −16.0 |
+| 10 | 🦾 [Xiaomi-Robotics-0](https://github.com/XiaomiRobotics/Xiaomi-Robotics-0) | Feb 2026 | **52.0** | 70.3 | −18.3 |
+
+<details>
+<summary>Ranks 11–18</summary>
+
+| # | Policy | Released | Dynamic | Base | Δ |
+|---:|---|---|---:|---:|---:|
+| 11 | 🦾 [StableVLA](https://github.com/DAGroup-PKU/StableVLA) | May 2026 | **50.1** | 68.3 | −18.2 |
+| 12 | 🦾 [GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T) | Apr 2026 | **50.0** | 69.3 | −19.3 |
+| 13 | 🦾 [OpenVLA-OFT](https://github.com/moojink/openvla-oft) | Feb 2025 | **43.2** | 64.3 | −21.1 |
+| 14 | 🌍 [DiT4DiT](https://github.com/Mondo-Robotics/DiT4DiT) | Mar 2026 | **39.4** | 65.1 | −25.7 |
+| 15 | 🦾 [X-VLA](https://github.com/2toinf/X-VLA) | Oct 2025 | **37.7** | 62.6 | −24.9 |
+| 16 | 🌍 [Light-WAM](https://github.com/L1ziang/Light-WAM) | Jun 2026 | **37.3** | 54.8 | −17.5 |
+| 17 | 🌍 [Fast-WAM](https://github.com/yuantianyuan01/FastWAM) | Mar 2026 | **24.0** | 42.0 | −18.0 |
+| 18 | 🦾 [SmolVLA](https://github.com/huggingface/lerobot) | Jun 2025 | **15.0** | 26.1 | −11.0 |
+
+</details>
+
+<details>
+<summary><b>LIBERO-MAX Lite</b> · fixed 800-pair subset</summary>
+
+| # | Policy | Released | Dynamic | Base | Δ |
+|---:|---|---|---:|---:|---:|
+| 1 | 🧠 **Claude Opus 5.5** (xhigh, [Claude Code](https://github.com/anthropics/claude-code)) | Sep 2026 | **82.1** | 85.6 | −3.5 |
+| 2 | 🧠 **GPT-6 Astra** (xhigh, [Codex](https://github.com/openai/codex)) | Sep 2026 | **71.8** | 74.6 | −2.9 |
+| 3 | 🦾 [MolmoAct2](https://github.com/allenai/molmoact2) | May 2026 | **68.5** | 79.5 | −11.0 |
+| 4 | 🦾 [π<sub>0.5</sub>](https://github.com/Physical-Intelligence/openpi) | Apr 2025 | **65.1** | 79.3 | −14.1 |
+| 5 | 🦾 [DM0.5](https://github.com/dexmal/opendm) | Jul 2026 | **63.6** | 79.4 | −15.8 |
+| 6 | 🌍 [Cosmos-Policy](https://github.com/NVlabs/cosmos-policy) | Jan 2026 | **58.6** | 76.1 | −17.5 |
+| 7 | 🌍 [HiMem-WAM](https://github.com/Agentic-Intelligence-Lab/HiMem-WAM) | Jun 2026 | **58.0** | 72.5 | −14.5 |
+| 8 | 🦾 [Xiaomi-Robotics-0](https://github.com/XiaomiRobotics/Xiaomi-Robotics-0) | Feb 2026 | **53.5** | 70.6 | −17.1 |
+| 9 | 🦾🌍 [VLA-JEPA](https://github.com/ginwind/VLA-JEPA) | Feb 2026 | **53.4** | 72.5 | −19.1 |
+| 10 | 🦾 [Ora (LIBERO fine-tune)](https://github.com/yunbeiz/OraSim) · [Amazon FAR Ora](https://github.com/amazon-far/Ora) | Dec 2026 | **52.6** | 68.6 | −16.0 |
+| 11 | 🦾 [GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T) | Apr 2026 | **51.4** | 69.3 | −17.9 |
+| 12 | 🦾 [StableVLA](https://github.com/DAGroup-PKU/StableVLA) | May 2026 | **50.5** | 68.6 | −18.1 |
+| 13 | 🦾 [OpenVLA-OFT](https://github.com/moojink/openvla-oft) | Feb 2025 | **45.0** | 64.3 | −19.3 |
+| 14 | 🦾 [X-VLA](https://github.com/2toinf/X-VLA) | Oct 2025 | **39.4** | 62.0 | −22.6 |
+| 15 | 🌍 [DiT4DiT](https://github.com/Mondo-Robotics/DiT4DiT) | Mar 2026 | **38.5** | 65.5 | −27.0 |
+| 16 | 🌍 [Light-WAM](https://github.com/L1ziang/Light-WAM) | Jun 2026 | **38.5** | 55.3 | −16.8 |
+| 17 | 🌍 [Fast-WAM](https://github.com/yuantianyuan01/FastWAM) | Mar 2026 | **24.0** | 41.4 | −17.4 |
+| 18 | 🦾 [SmolVLA](https://github.com/huggingface/lerobot) | Jun 2025 | **15.3** | 25.6 | −10.4 |
+
+</details>
+<!-- LEADERBOARD:END -->
 
 ## LIBERO-MAX and LIBERO-MAX Lite
 
@@ -80,6 +148,21 @@ See [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) for the complete attribution and 
 </p>
 
 ## Results
+
+### LLM agents top the leaderboard, but the gap remains
+
+We also run two frontier LLMs as zero-shot coding agents: **Claude Opus 5.5** (xhigh)
+in Claude Code and **GPT-6 Astra** (xhigh) in Codex. They see the same inputs as the
+policies, get no warning about the event, and control the arm by writing short
+programs against a small motion API. The simulator waits while they reason, so their
+timing is a best case.
+
+![Two LLM agents and the two best policies on all 8,000 pairs: success, median minutes per episode, and API cost per pair](assets/figures/llm_agents.png?v=20261222)
+
+Both agents lose far less than any trained policy (3.0–4.1 points vs. 11.0–25.7), and
+Opus is the first entry above the best policies on Base success. But the gap does not
+close: both still lose clearly more tasks than they gain after the change, with paired
+95% bootstrap intervals below zero, and an episode takes 10–31× longer than a policy's.
 
 ### Every policy loses success after an online change
 
