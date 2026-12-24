@@ -8,7 +8,7 @@
 [![Project](https://img.shields.io/badge/Project-website-a7444e?style=flat-square)](https://liberomax.github.io/)
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2609.36518-a7444e?style=flat-square)](https://arxiv.org/abs/2609.36518)
 [![LIBERO-MAX](https://img.shields.io/badge/LIBERO--MAX-8%2C000-a7444e?style=flat-square)](benchmark/max8000)
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-16%20policies%20%2B%202%20LLM%20agents-62676e?style=flat-square)](#leaderboard)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-16%20policies%20%2B%203%20LLM%20agents-62676e?style=flat-square)](#leaderboard)
 
 ## Authors
 
@@ -27,13 +27,14 @@ LIBERO-MAX measures whether robot policies remain effective when the world chang
 <table>
 <tr><td>
 
+- **2026-12-24:** Added GPT-6 Luna, OpenAI's low-cost model, in the same Codex harness and at the same effort as GPT-6 Astra. It is the cheapest agent per pair but finishes last on the [leaderboard](#leaderboard).
 - **2026-12-22:** Evaluated two frontier LLM agents, Claude Opus 5.5 in Claude Code and GPT-6 Astra in Codex. They now lead the [leaderboard](#leaderboard), but the gap remains.
 - **2026-12-17:** LIBERO-MAX is accepted to **ICLR 2027**.
-- **2026-11-28:** Added [StableVLA](https://dagroup-pku.github.io/StableVLA/) (ICML 2026) as the fifteenth policy, using the results shared in [#1](https://github.com/liberomax/LIBERO-MAX/issues/1).
 
 <details>
 <summary>Earlier news</summary>
 
+- **2026-11-28:** Added [StableVLA](https://dagroup-pku.github.io/StableVLA/) (ICML 2026) as the fifteenth policy, using the results shared in [#1](https://github.com/liberomax/LIBERO-MAX/issues/1).
 - **2026-09-29:** LIBERO-MAX is accepted as an **oral** at the [NeurIPS 2026 Workshop on Robot Learning with World Models](https://robowm-ws.github.io/).
 - **2026-09-29:** Released the paper on [arXiv](https://arxiv.org/abs/2609.36518).
 - **2026-09-03:** Released LIBERO-MAX and LIBERO-MAX Lite, with full results for fourteen policies.
@@ -52,7 +53,7 @@ Ranked by Dynamic success; Δ is Dynamic minus Base, in percentage points. 🦾 
 [project page](https://liberomax.github.io/#leaderboard) has the interactive board; to add a policy, open an
 [issue](https://github.com/liberomax/LIBERO-MAX/issues) with its per-case results on the fixed pairs.
 
-**LIBERO-MAX** · all 8,000 Base/Dynamic pairs · 16 policies and 2 LLM agents
+**LIBERO-MAX** · all 8,000 Base/Dynamic pairs · 16 policies and 3 LLM agents
 
 | # | Policy | Released | Dynamic | Base | Δ |
 |---:|---|---|---:|---:|---:|
@@ -68,7 +69,7 @@ Ranked by Dynamic success; Δ is Dynamic minus Base, in percentage points. 🦾 
 | 10 | 🦾 [Xiaomi-Robotics-0](https://github.com/XiaomiRobotics/Xiaomi-Robotics-0) | Feb 2026 | **52.0** | 70.3 | −18.3 |
 
 <details>
-<summary>Ranks 11–18</summary>
+<summary>Ranks 11–19</summary>
 
 | # | Policy | Released | Dynamic | Base | Δ |
 |---:|---|---|---:|---:|---:|
@@ -80,6 +81,7 @@ Ranked by Dynamic success; Δ is Dynamic minus Base, in percentage points. 🦾 
 | 16 | 🌍 [Light-WAM](https://github.com/L1ziang/Light-WAM) | Jun 2026 | **37.3** | 54.8 | −17.5 |
 | 17 | 🌍 [Fast-WAM](https://github.com/yuantianyuan01/FastWAM) | Mar 2026 | **24.0** | 42.0 | −18.0 |
 | 18 | 🦾 [SmolVLA](https://github.com/huggingface/lerobot) | Jun 2025 | **15.0** | 26.1 | −11.0 |
+| 19 | 🧠 **GPT-6 Luna** (xhigh, [Codex](https://github.com/openai/codex)) | Sep 2026 | **4.8** | 6.4 | −1.5 |
 
 </details>
 
@@ -106,6 +108,7 @@ Ranked by Dynamic success; Δ is Dynamic minus Base, in percentage points. 🦾 
 | 16 | 🌍 [Light-WAM](https://github.com/L1ziang/Light-WAM) | Jun 2026 | **38.5** | 55.3 | −16.8 |
 | 17 | 🌍 [Fast-WAM](https://github.com/yuantianyuan01/FastWAM) | Mar 2026 | **24.0** | 41.4 | −17.4 |
 | 18 | 🦾 [SmolVLA](https://github.com/huggingface/lerobot) | Jun 2025 | **15.3** | 25.6 | −10.4 |
+| 19 | 🧠 **GPT-6 Luna** (xhigh, [Codex](https://github.com/openai/codex)) | Sep 2026 | **4.9** | 6.8 | −1.9 |
 
 </details>
 <!-- LEADERBOARD:END -->
@@ -151,18 +154,22 @@ See [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) for the complete attribution and 
 
 ### LLM agents top the leaderboard, but the gap remains
 
-We also run two frontier LLMs as zero-shot coding agents: **Claude Opus 5.5** (xhigh)
-in Claude Code and **GPT-6 Astra** (xhigh) in Codex. They see the same inputs as the
-policies, get no warning about the event, and control the arm by writing short
-programs against a small motion API. The simulator waits while they reason, so their
-timing is a best case.
+We also run three frontier LLMs as zero-shot coding agents: **Claude Opus 5.5** (xhigh)
+in Claude Code, and **GPT-6 Astra** and the low-cost **GPT-6 Luna** (both xhigh) in Codex.
+They see the same inputs as the policies, get no warning about the event, and control
+the arm by writing short programs against a small motion API. The simulator waits while
+they reason, so their timing is a best case.
 
-![Two LLM agents and the two best policies on all 8,000 pairs: success, median minutes per episode, and API cost per pair](assets/figures/llm_agents.png?v=20261222)
+![Three LLM agents and the two best policies on all 8,000 pairs: success, median minutes per episode, and API cost per pair](assets/figures/llm_agents.png?v=20261224)
 
-Both agents lose far less than any trained policy (3.0–4.1 points vs. 11.0–25.7), and
-Opus is the first entry above the best policies on Base success. But the gap does not
-close: both still lose clearly more tasks than they gain after the change, with paired
-95% bootstrap intervals below zero, and an episode takes 10–31× longer than a policy's.
+Opus and Astra lose far less than any trained policy (4.1 and 3.0 points vs. 11.0–25.7),
+and Opus is the first entry above the best policies on Base success. But the gap does
+not close: both still lose clearly more tasks than they gain after the change, with
+paired 95% bootstrap intervals below zero. Luna, in the same harness at the same effort
+as Astra, finishes last (6.4% Base, 4.8% Dynamic); its 1.5-point drop is small only
+because it rarely succeeds. It is the cheapest agent (US$0.18 per pair, vs. US$3.68 for
+Opus and US$5.36 for Astra) but also the slowest, and a median agent episode takes
+10–44× longer than a policy's.
 
 ### Every policy loses success after an online change
 
